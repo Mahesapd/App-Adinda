@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f0f9f8">
+    <title>Insentif Adinda — Rp 500 / Barang</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#e3f2f0] text-slate-800 font-sans antialiased selection:bg-[#f3a3c0]/40 selection:text-slate-900 min-h-screen pb-10">
+
+    <!-- Header Sederhana dengan Tombol Garis 3 (Hamburger Menu) -->
+    <header class="bg-[#f0f9f8] border-b border-teal-200/70 sticky top-0 z-30">
+        <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+                <div class="w-8 h-8 rounded-xl bg-[#f3a3c0] text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-xs">
+                    IA
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none">Insentif Adinda</h1>
+                    <span class="text-[11px] font-bold text-[#b84d75] mt-0.5 block">Rp 500 / barang</span>
+                </div>
+            </button>
+
+            <!-- Tombol Garis 3 (Hamburger Menu) di Pojok Kanan Atas -->
+            <button type="button" id="btn-hamburger" onclick="toggleNavDrawer()" aria-label="Buka menu navigasi"
+                class="relative p-2.5 -mr-1.5 rounded-xl text-slate-700 hover:bg-teal-100/60 active:bg-teal-100 transition flex items-center justify-center">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+                <span id="header-archive-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-[#f3a3c0] ring-2 ring-[#f0f9f8]"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Drawer / Sidebar Menu Navigasi dari Tombol Garis 3 -->
+    <div id="nav-drawer-backdrop" onclick="closeNavDrawer()" class="fixed inset-0 z-40 hidden bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+    <aside id="nav-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#f0f9f8] shadow-2xl border-l border-teal-200/70 transform translate-x-full transition-transform duration-200 ease-out flex flex-col">
+        <div class="px-4 h-14 border-b border-teal-200/60 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Menu Navigasi</span>
+            <button type="button" onclick="closeNavDrawer()" aria-label="Tutup menu"
+                class="p-2 -mr-1 rounded-xl text-slate-500 hover:bg-teal-100/60 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <nav class="p-3 space-y-1.5 flex-1">
+            <button type="button" id="nav-item-home" onclick="navigateTo('home')"
+                class="w-full px-3.5 py-3 rounded-xl text-left text-sm font-bold flex items-center justify-between transition bg-[#f3a3c0] text-slate-900 shadow-2xs">
+                <span class="flex items-center gap-2.5">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Input & Rekap Bulan Ini</span>
+                </span>
+            </button>
+
+            <button type="button" id="nav-item-archive" onclick="navigateTo('archive')"
+                class="w-full px-3.5 py-3 rounded-xl text-left text-sm font-semibold text-slate-700 hover:bg-teal-100/60 flex items-center justify-between transition">
+                <span class="flex items-center gap-2.5">
+                    <i data-lucide="folder-check" class="w-4 h-4"></i>
+                    <span>Rekap Per Bulan</span>
+                </span>
+                <span id="drawer-archive-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100/80 text-slate-700">
+                    0
+                </span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-teal-200/60 bg-teal-50/70">
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">Insentif Adinda</strong> • Tarif tetap <strong class="text-slate-800">Rp 500</strong> per 1 barang terjual. Semua input tersimpan otomatis di perangkat ini.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Kontainer Utama (Mobile-First, Ringkas Tanpa Scroll Panjang) -->
+    <main class="max-w-md mx-auto px-4 pt-4">
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: INPUT & REKAP BULAN INI (HALAMAN UTAMA)        -->
+        <!-- ========================================================= -->
+        <div id="view-home" class="space-y-5">
+
+            <!-- 1. Kartu Rekap Bulan Ini & Tombol Tutup Insentif Bulan Ini -->
+            <section class="bg-[#f0f9f8] p-4 rounded-2xl border border-teal-200/70 shadow-xs space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#c75680]"></i>
+                        <span>Rekap Bulan Ini</span>
+                    </h2>
+                    <span id="active-entry-count" class="text-[11px] font-semibold text-slate-600 bg-teal-100/70 px-2 py-0.5 rounded-full">0 catatan</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-teal-50/80 p-3.5 rounded-xl border border-teal-200/60">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Total Terjual</span>
+                        <div class="mt-1 flex items-baseline gap-1">
+                            <span id="summary-items" class="text-xl sm:text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs font-medium text-slate-500">barang</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#f3a3c0] p-3.5 rounded-xl text-slate-900 shadow-xs">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-800/80 block">Total Insentif</span>
+                        <div id="summary-incentive" class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight truncate">
+                            Rp 0
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Tutup Insentif Bulan Ini (#007499) -->
+                <button type="button" id="btn-close-period" onclick="openCloseMonthModal()" disabled
+                    class="w-full py-2.5 px-4 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed bg-[#007499] hover:bg-[#005f7d] text-white border-[#007499] active:scale-[0.99]">
+                    <i data-lucide="archive" class="w-4 h-4"></i>
+                    <span>Tutup Insentif Bulan Ini</span>
+                </button>
+            </section>
+
+            <!-- 2. Form Input Utama (Pilih Tanggal & Jumlah Barang Terjual) -->
+            <section class="bg-[#f0f9f8] p-4 sm:p-5 rounded-2xl border border-teal-200/70 shadow-xs">
+                <form id="sales-form" class="space-y-3.5">
+                    <!-- Status Auto-Save -->
+                    <div class="flex items-center justify-between pb-1 border-b border-teal-200/50">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Input Penjualan</span>
+                        <span id="autosave-indicator" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#b84d75] transition-opacity duration-200">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            <span id="autosave-text">Tersimpan otomatis</span>
+                        </span>
+                    </div>
+
+                    <!-- Input Pilih Tanggal -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-date" class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#c75680]"></i>
+                                <span>Pilih Tanggal</span>
+                            </label>
+                            <span id="formatted-date-hint" class="text-[11px] font-bold text-slate-900 bg-[#f3a3c0]/45 px-2.5 py-0.5 rounded-full">
+                                Hari ini
+                            </span>
+                        </div>
+                        <input type="date" id="input-date" required
+                            class="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-teal-50/70 border border-teal-200 rounded-xl focus:bg-[#f0f9f8] focus:outline-none focus:ring-2 focus:ring-[#f3a3c0]/50 focus:border-[#f3a3c0] transition">
+                    </div>
+
+                    <!-- Input Jumlah Barang Terjual -->
+                    <div>
+                        <label for="input-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Jumlah Barang Terjual
+                        </label>
+                        <div class="relative flex items-center">
+                            <input type="number" id="input-qty" inputmode="numeric" min="1" step="1" required placeholder="0"
+                                class="w-full px-4 py-3 text-2xl font-extrabold text-slate-900 bg-teal-50/70 border border-teal-200 rounded-xl focus:bg-[#f0f9f8] focus:outline-none focus:ring-2 focus:ring-[#f3a3c0]/50 focus:border-[#f3a3c0] transition">
+                            <span class="absolute right-4 text-sm font-semibold text-slate-400 pointer-events-none">barang</span>
+                        </div>
+                    </div>
+
+                    <!-- Pratinjau Langsung Hasil Perhitungan -->
+                    <div class="bg-teal-50/80 border border-teal-200/70 rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-medium text-slate-500 block">Estimasi Insentif</span>
+                            <span id="preview-formula" class="text-[11px] font-semibold text-slate-600">0 barang × Rp 500</span>
+                        </div>
+                        <div id="preview-amount" class="text-base sm:text-lg font-extrabold text-[#b84d75]">
+                            Rp 0
+                        </div>
+                    </div>
+
+                    <!-- Tombol Simpan (#f3a3c0) -->
+                    <button type="submit" 
+                        class="w-full py-3 px-4 bg-[#f3a3c0] hover:bg-[#ec8eb0] active:scale-[0.99] text-slate-900 text-sm font-extrabold rounded-xl shadow-xs transition flex items-center justify-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Simpan</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 3. Riwayat Input Bulan Ini -->
+            <section class="space-y-2.5">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Riwayat Input Bulan Ini
+                    </h3>
+                </div>
+
+                <!-- Daftar Rincian Input Bulan Ini -->
+                <div id="active-list" class="space-y-2">
+                    <!-- Item aktif dirender via JavaScript -->
+                </div>
+
+                <!-- Tampilan Saat Bulan Ini Kosong -->
+                <div id="active-empty-state" class="bg-[#f0f9f8] rounded-2xl border border-dashed border-teal-300 p-5 text-center">
+                    <p class="text-xs font-semibold text-slate-700">Belum ada input insentif bulan ini</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Pilih tanggal dan masukkan jumlah barang terjual di atas.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: REKAP PER BULAN (DENGAN PILIHAN TAHUN)         -->
+        <!-- ========================================================= -->
+        <div id="view-archive" class="hidden space-y-4">
+
+            <!-- Bar Navigasi Kembali & Judul Halaman -->
+            <div class="flex items-center justify-between">
+                <button type="button" onclick="navigateTo('home')"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 bg-[#f0f9f8] border border-teal-200/80 px-3 py-2 rounded-xl shadow-2xs transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Kembali</span>
+                </button>
+                <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="folder-check" class="w-4 h-4 text-[#c75680]"></i>
+                    <span>Rekap Per Bulan</span>
+                </h2>
+            </div>
+
+            <!-- Pilihan Tahun -->
+            <section id="year-filter-section" class="bg-[#f0f9f8] p-3.5 rounded-2xl border border-teal-200/70 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                        <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-[#c75680]"></i>
+                        <span>Pilih Tahun</span>
+                    </span>
+                    <span id="year-summary-badge" class="text-[11px] font-bold text-slate-900 bg-[#f3a3c0]/45 px-2.5 py-0.5 rounded-full">
+                        0 bulan
+                    </span>
+                </div>
+
+                <!-- Tombol Pilihan Tahun (Horizontal Scrollable Pills) -->
+                <div id="year-pills-container" class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <!-- Pill tahun dirender via JavaScript -->
+                </div>
+
+                <!-- Ringkasan Total Pada Tahun Terpilih -->
+                <div id="year-total-box" class="grid grid-cols-2 gap-2.5 pt-2 border-t border-teal-200/60">
+                    <div class="bg-teal-50/80 px-3 py-2 rounded-xl">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">Terjual (<span id="selected-year-label-1">-</span>)</span>
+                        <span id="year-total-qty" class="text-sm font-extrabold text-slate-900">0 barang</span>
+                    </div>
+                    <div class="bg-[#f3a3c0]/35 px-3 py-2 rounded-xl">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-800 block">Insentif (<span id="selected-year-label-2">-</span>)</span>
+                        <span id="year-total-incentive" class="text-sm font-extrabold text-[#a13b62]">Rp 0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daftar Kartu Rekap Bulanan Sesuai Tahun Terpilih -->
+            <div id="archive-list" class="space-y-3">
+                <!-- Kartu arsip bulanan dirender via JavaScript -->
+            </div>
+
+            <!-- Empty State Jika Belum Ada Rekap Per Bulan -->
+            <div id="archive-empty-state" class="bg-[#f0f9f8] rounded-2xl border border-dashed border-teal-300 p-6 text-center space-y-3">
+                <div class="w-10 h-10 rounded-2xl bg-teal-100/70 text-slate-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="folder-open" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-700">Belum ada rekap bulanan yang ditutup</p>
+                    <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                        Input transaksi harian di halaman utama, lalu tekan <strong>"Tutup Insentif Bulan Ini"</strong> untuk menyimpannya di sini.
+                    </p>
+                </div>
+                <button type="button" onclick="navigateTo('home')"
+                    class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#f3a3c0] hover:bg-[#ec8eb0] text-slate-900 text-xs font-extrabold rounded-xl transition">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Ke Halaman Input</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Notifikasi Toast Ringkas -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+            <span id="toast-message">Tersimpan</span>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Tutup Insentif Bulan Ini (Dengan Pilihan Bulan & Tahun) -->
+    <div id="close-period-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-[#f0f9f8] rounded-2xl max-w-xs w-full p-5 shadow-xl border border-teal-200/70 space-y-4">
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Tutup Insentif Bulan Ini?</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Data bulan ini akan disimpan ke <strong>Rekap Per Bulan</strong> sesuai bulan & tahun pilihan, lalu hitungan aktif kembali ke <strong>0</strong>.
+                </p>
+            </div>
+
+            <!-- Ringkasan yang akan ditutup -->
+            <div class="bg-[#f3a3c0]/30 border border-[#f3a3c0] rounded-xl p-3 space-y-1.5">
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-700">Total Terjual:</span>
+                    <span id="close-modal-qty" class="font-bold text-slate-900">0 barang</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                    <span class="text-slate-700">Total Insentif:</span>
+                    <span id="close-modal-incentive" class="font-extrabold text-[#a13b62]">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Pilihan Bulan & Tahun untuk Pengarsipan -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                    <label for="close-month-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                        Pilih Bulan
+                    </label>
+                    <select id="close-month-select"
+                        class="w-full px-3 py-2 text-xs font-semibold text-slate-800 bg-teal-50/80 border border-teal-200 rounded-xl focus:bg-[#f0f9f8] focus:outline-none focus:border-[#007499]">
+                        <option value="0">Januari</option>
+                        <option value="1">Februari</option>
+                        <option value="2">Maret</option>
+                        <option value="3">April</option>
+                        <option value="4">Mei</option>
+                        <option value="5">Juni</option>
+                        <option value="6">Juli</option>
+                        <option value="7">Agustus</option>
+                        <option value="8">September</option>
+                        <option value="9">Oktober</option>
+                        <option value="10">November</option>
+                        <option value="11">Desember</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="close-year-select" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                        Pilih Tahun
+                    </label>
+                    <select id="close-year-select"
+                        class="w-full px-3 py-2 text-xs font-semibold text-slate-800 bg-teal-50/80 border border-teal-200 rounded-xl focus:bg-[#f0f9f8] focus:outline-none focus:border-[#007499]">
+                        <!-- Opsi tahun diisi via JavaScript -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" onclick="closeMonthModal()" class="px-3.5 py-2.5 text-xs font-semibold text-slate-700 bg-teal-100/70 hover:bg-teal-100 rounded-xl transition">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmCloseAndReset()" class="px-4 py-2.5 text-xs font-bold text-white bg-[#007499] hover:bg-[#005f7d] rounded-xl transition">
+                    Tutup & Reset Nol
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus (Pengganti confirm() bawaan browser) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-[#f0f9f8] rounded-2xl max-w-xs w-full p-5 shadow-xl border border-teal-200/70">
+            <h3 id="modal-title" class="text-base font-bold text-slate-900">Hapus Catatan?</h3>
+            <p id="modal-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Data yang dihapus tidak dapat dikembalikan.</p>
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeDeleteModal()" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-teal-100/70 hover:bg-teal-100 rounded-xl transition">
+                    Batal
+                </button>
+                <button type="button" id="modal-confirm-btn" class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">
+                    Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logika Aplikasi -->
+    <script>
+        // Konstanta tarif tetap Rp 500 per 1 barang terjual
+        const RATE_PER_ITEM = 500;
+        const STORAGE_ACTIVE_KEY = 'catat_insentif_active_v3';
+        const STORAGE_ARCHIVE_KEY = 'catat_insentif_monthly_v3';
+        const STORAGE_DRAFT_KEY = 'insentif_adinda_draft_state';
+
+        // Daftar nama bulan Bahasa Indonesia
+        const MONTH_NAMES_FULL = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const MONTH_NAMES_SHORT = [
+            'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+            'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+        ];
+
+        // State aplikasi
+        let activeRecords = [];
+        let monthlyArchives = [];
+        let expandedArchiveIds = new Set();
+        let selectedArchiveYear = null;
+        let currentPage = 'home';
+        let pendingDeleteAction = null;
+
+        // Elemen DOM Navigasi & Views
+        const navDrawer = document.getElementById('nav-drawer');
+        const navDrawerBackdrop = document.getElementById('nav-drawer-backdrop');
+        const viewHome = document.getElementById('view-home');
+        const viewArchive = document.getElementById('view-archive');
+        const navItemHome = document.getElementById('nav-item-home');
+        const navItemArchive = document.getElementById('nav-item-archive');
+        const drawerArchiveBadge = document.getElementById('drawer-archive-badge');
+        const headerArchiveDot = document.getElementById('header-archive-dot');
+
+        // Elemen DOM Form & Rekap Bulan Ini
+        const form = document.getElementById('sales-form');
+        const autosaveIndicator = document.getElementById('autosave-indicator');
+        const autosaveText = document.getElementById('autosave-text');
+        const dateInput = document.getElementById('input-date');
+        const formattedDateHint = document.getElementById('formatted-date-hint');
+        const qtyInput = document.getElementById('input-qty');
+        const previewFormula = document.getElementById('preview-formula');
+        const previewAmount = document.getElementById('preview-amount');
+
+        const summaryItemsEl = document.getElementById('summary-items');
+        const summaryIncentiveEl = document.getElementById('summary-incentive');
+        const activeEntryCountEl = document.getElementById('active-entry-count');
+        const btnClosePeriod = document.getElementById('btn-close-period');
+
+        const activeListEl = document.getElementById('active-list');
+        const activeEmptyEl = document.getElementById('active-empty-state');
+
+        // Elemen DOM Halaman Rekap Per Bulan
+        const yearFilterSection = document.getElementById('year-filter-section');
+        const yearPillsContainer = document.getElementById('year-pills-container');
+        const yearSummaryBadge = document.getElementById('year-summary-badge');
+        const selectedYearLabel1 = document.getElementById('selected-year-label-1');
+        const selectedYearLabel2 = document.getElementById('selected-year-label-2');
+        const yearTotalQtyEl = document.getElementById('year-total-qty');
+        const yearTotalIncentiveEl = document.getElementById('year-total-incentive');
+        const archiveListEl = document.getElementById('archive-list');
+        const archiveEmptyEl = document.getElementById('archive-empty-state');
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            setDefaultTodayDate();
+            populateCloseYearOptions();
+            loadState();
+            restoreDraftState();
+            renderApp();
+            refreshIcons();
+        });
+
+        // Render ulang ikon Lucide dengan aman
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // ==========================================
+        // NAVIGASI DRAWER (TOMBOL GARIS 3) & HALAMAN
+        // ==========================================
+        function toggleNavDrawer() {
+            const isOpen = !navDrawer.classList.contains('translate-x-full');
+            if (isOpen) {
+                closeNavDrawer();
+            } else {
+                openNavDrawer();
+            }
+        }
+
+        function openNavDrawer() {
+            navDrawerBackdrop.classList.remove('hidden');
+            navDrawer.classList.remove('translate-x-full');
+        }
+
+        function closeNavDrawer() {
+            navDrawer.classList.add('translate-x-full');
+            navDrawerBackdrop.classList.add('hidden');
+        }
+
+        function navigateTo(page) {
+            currentPage = page;
+            closeNavDrawer();
+
+            if (page === 'home') {
+                viewHome.classList.remove('hidden');
+                viewArchive.classList.add('hidden');
+
+                navItemHome.className = 'w-full px-3.5 py-3 rounded-xl text-left text-sm font-bold flex items-center justify-between transition bg-[#f3a3c0] text-slate-900 shadow-2xs';
+                navItemArchive.className = 'w-full px-3.5 py-3 rounded-xl text-left text-sm font-semibold text-slate-700 hover:bg-teal-100/60 flex items-center justify-between transition';
+            } else {
+                viewHome.classList.add('hidden');
+                viewArchive.classList.remove('hidden');
+
+                navItemHome.className = 'w-full px-3.5 py-3 rounded-xl text-left text-sm font-semibold text-slate-700 hover:bg-teal-100/60 flex items-center justify-between transition';
+                navItemArchive.className = 'w-full px-3.5 py-3 rounded-xl text-left text-sm font-bold flex items-center justify-between transition bg-[#f3a3c0] text-slate-900 shadow-2xs';
+
+                renderArchiveView();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshIcons();
+        }
+
+        // ==========================================
+        // PENGATURAN TANGGAL & FORMATTER
+        // ==========================================
+        function getTodayIsoDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function setDefaultTodayDate() {
+            dateInput.value = getTodayIsoDate();
+            updateDateHint();
+        }
+
+        dateInput.addEventListener('change', () => {
+            updateDateHint();
+            saveDraftState('Tanggal tersimpan otomatis');
+        });
+
+        function updateDateHint() {
+            const val = dateInput.value;
+            const today = getTodayIsoDate();
+            if (!val) {
+                formattedDateHint.textContent = '-';
+                return;
+            }
+            if (val === today) {
+                formattedDateHint.textContent = 'Hari ini';
+            } else {
+                formattedDateHint.textContent = formatIndonesianDate(val);
+            }
+        }
+
+        function formatIndonesianDate(isoDateStr) {
+            if (!isoDateStr || !isoDateStr.includes('-')) return isoDateStr || '-';
+            const [y, m, d] = isoDateStr.split('-').map(Number);
+            const monthName = MONTH_NAMES_SHORT[(m || 1) - 1] || '';
+            return `${d} ${monthName} ${y}`;
+        }
+
+        function formatRupiah(amount) {
+            return 'Rp ' + (Number(amount) || 0).toLocaleString('id-ID');
+        }
+
+        function formatNumber(num) {
+            return (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        // ==========================================
+        // INPUT & REKAP BULAN INI
+        // ==========================================
+        qtyInput.addEventListener('input', () => {
+            updateLivePreview();
+            saveDraftState('Draf tersimpan otomatis');
+        });
+
+        function updateLivePreview() {
+            const qty = Math.max(0, parseInt(qtyInput.value, 10) || 0);
+            const total = qty * RATE_PER_ITEM;
+            previewFormula.textContent = `${formatNumber(qty)} barang × Rp 500`;
+            previewAmount.textContent = formatRupiah(total);
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const selectedDate = dateInput.value || getTodayIsoDate();
+            const qty = parseInt(qtyInput.value, 10);
+
+            if (!qty || qty <= 0) {
+                showToast('Masukkan jumlah barang minimal 1');
+                qtyInput.focus();
+                return;
+            }
+
+            const newRecord = {
+                id: Date.now().toString(36) + Math.random().toString(36).substring(2, 5),
+                date: selectedDate,
+                qty: qty,
+                incentive: qty * RATE_PER_ITEM,
+                createdAt: new Date().toISOString()
+            };
+
+            activeRecords.unshift(newRecord);
+            activeRecords.sort((a, b) => b.date.localeCompare(a.date));
+
+            saveState();
+
+            qtyInput.value = '';
+            updateLivePreview();
+            saveDraftState('Tersimpan otomatis');
+            renderApp();
+            showToast(`+${formatNumber(qty)} barang (${formatIndonesianDate(selectedDate)}) disimpan`);
+        });
+
+        // ==========================================
+        // AUTO-SAVE DRAF & STATUS TERAKHIR
+        // ==========================================
+        let autosaveTimeout;
+        function saveDraftState(statusLabel = 'Tersimpan otomatis') {
+            try {
+                const draftPayload = {
+                    lastDate: dateInput.value || '',
+                    lastQty: qtyInput.value || '',
+                    selectedArchiveYear: selectedArchiveYear,
+                    closeModalMonth: document.getElementById('close-month-select')?.value ?? '',
+                    closeModalYear: document.getElementById('close-year-select')?.value ?? '',
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(draftPayload));
+
+                if (autosaveText && autosaveIndicator) {
+                    autosaveText.textContent = statusLabel;
+                    autosaveIndicator.classList.remove('opacity-60');
+                    clearTimeout(autosaveTimeout);
+                    autosaveTimeout = setTimeout(() => {
+                        autosaveText.textContent = 'Tersimpan otomatis';
+                    }, 1800);
+                }
+            } catch (e) {
+                // Abaikan jika storage penuh
+            }
+        }
+
+        function restoreDraftState() {
+            try {
+                const rawDraft = localStorage.getItem(STORAGE_DRAFT_KEY);
+                if (!rawDraft) return;
+                const draft = JSON.parse(rawDraft);
+
+                if (draft.lastDate) {
+                    dateInput.value = draft.lastDate;
+                    updateDateHint();
+                }
+
+                if (draft.lastQty !== undefined && draft.lastQty !== null && draft.lastQty !== '') {
+                    qtyInput.value = draft.lastQty;
+                    updateLivePreview();
+                }
+
+                if (draft.selectedArchiveYear) {
+                    selectedArchiveYear = parseInt(draft.selectedArchiveYear, 10) || null;
+                }
+            } catch (e) {
+                // Abaikan jika format draft rusak
+            }
+        }
+
+        // ==========================================
+        // PENYIMPANAN LOCALSTORAGE & MIGRASI DATA LAMA
+        // ==========================================
+        function loadState() {
+            try {
+                const savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
+                const savedArchive = localStorage.getItem(STORAGE_ARCHIVE_KEY);
+
+                if (savedActive) {
+                    activeRecords = JSON.parse(savedActive) || [];
+                }
+                if (savedArchive) {
+                    monthlyArchives = JSON.parse(savedArchive) || [];
+                }
+
+                // Pastikan arsip memiliki properti year & monthIndex
+                monthlyArchives = monthlyArchives.map((item) => {
+                    if (typeof item.year === 'number' && typeof item.monthIndex === 'number') {
+                        return item;
+                    }
+                    const parsedDate = item.closedAt ? new Date(item.closedAt) : new Date();
+                    return {
+                        ...item,
+                        year: parsedDate.getFullYear(),
+                        monthIndex: parsedDate.getMonth()
+                    };
+                });
+            } catch (e) {
+                activeRecords = [];
+                monthlyArchives = [];
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(activeRecords));
+            localStorage.setItem(STORAGE_ARCHIVE_KEY, JSON.stringify(monthlyArchives));
+        }
+
+        // ==========================================
+        // RENDER UTAMA & HALAMAN REKAP PER BULAN
+        // ==========================================
+        function renderApp() {
+            renderHomeView();
+            updateNavigationBadges();
+            if (currentPage === 'archive') {
+                renderArchiveView();
+            }
+            refreshIcons();
+        }
+
+        function updateNavigationBadges() {
+            const count = monthlyArchives.length;
+            drawerArchiveBadge.textContent = count;
+            if (count > 0) {
+                headerArchiveDot.classList.remove('hidden');
+            } else {
+                headerArchiveDot.classList.add('hidden');
+            }
+        }
+
+        function renderHomeView() {
+            const totalQty = activeRecords.reduce((sum, r) => sum + (Number(r.qty) || 0), 0);
+            const totalIncentive = totalQty * RATE_PER_ITEM;
+
+            summaryItemsEl.textContent = formatNumber(totalQty);
+            summaryIncentiveEl.textContent = formatRupiah(totalIncentive);
+            activeEntryCountEl.textContent = `${activeRecords.length} catatan`;
+            btnClosePeriod.disabled = activeRecords.length === 0;
+
+            if (activeRecords.length === 0) {
+                activeListEl.innerHTML = '';
+                activeEmptyEl.classList.remove('hidden');
+                return;
+            }
+
+            activeEmptyEl.classList.add('hidden');
+            activeListEl.innerHTML = activeRecords.map((record) => `
+                <div class="bg-[#f0f9f8] px-4 py-3 rounded-xl border border-teal-200/70 shadow-2xs flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-slate-900">${formatNumber(record.qty)} barang</span>
+                            <span class="text-[11px] font-bold text-slate-900 bg-[#f3a3c0]/45 px-2 py-0.5 rounded-md">
+                                ${formatIndonesianDate(record.date)}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 mt-0.5 block">
+                            ${formatNumber(record.qty)} × Rp 500
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="text-sm font-extrabold text-[#b84d75]">${formatRupiah(record.incentive)}</span>
+                        <button type="button" onclick="askDeleteActive('${record.id}')" title="Hapus catatan ini"
+                            class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getAvailableArchiveYears() {
+            const yearsSet = new Set(monthlyArchives.map((a) => Number(a.year)));
+            return Array.from(yearsSet).sort((a, b) => b - a);
+        }
+
+        function selectArchiveYear(year) {
+            selectedArchiveYear = year;
+            saveDraftState();
+            renderArchiveView();
+            refreshIcons();
+        }
+
+        function renderArchiveView() {
+            const years = getAvailableArchiveYears();
+
+            if (years.length === 0) {
+                yearFilterSection.classList.add('hidden');
+                archiveListEl.innerHTML = '';
+                archiveEmptyEl.classList.remove('hidden');
+                return;
+            }
+
+            yearFilterSection.classList.remove('hidden');
+            archiveEmptyEl.classList.add('hidden');
+
+            // Pastikan tahun terpilih valid
+            if (!selectedArchiveYear || !years.includes(selectedArchiveYear)) {
+                selectedArchiveYear = years[0];
+            }
+
+            // Render Pill Pilihan Tahun
+            yearPillsContainer.innerHTML = years.map((yr) => {
+                const isSelected = yr === selectedArchiveYear;
+                const countInYear = monthlyArchives.filter((a) => Number(a.year) === yr).length;
+                return `
+                    <button type="button" onclick="selectArchiveYear(${yr})"
+                        class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                            isSelected
+                                ? 'bg-[#f3a3c0] text-slate-900 border-[#f3a3c0] shadow-xs'
+                                : 'bg-teal-50/80 text-slate-600 border-teal-200/70 hover:bg-teal-100/60'
+                        }">
+                        <span>${yr}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
+                            isSelected ? 'bg-white/65 text-slate-900' : 'bg-teal-100 text-slate-700'
+                        }">${countInYear}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Filter arsip bulanan sesuai tahun terpilih & urutkan bulan terbaru ke terlama
+            const filteredArchives = monthlyArchives
+                .filter((a) => Number(a.year) === selectedArchiveYear)
+                .sort((a, b) => (Number(b.monthIndex) || 0) - (Number(a.monthIndex) || 0));
+
+            const yearTotalQty = filteredArchives.reduce((sum, a) => sum + (Number(a.totalQty) || 0), 0);
+            const yearTotalIncentive = filteredArchives.reduce((sum, a) => sum + (Number(a.totalIncentive) || 0), 0);
+
+            yearSummaryBadge.textContent = `${filteredArchives.length} bulan`;
+            selectedYearLabel1.textContent = selectedArchiveYear;
+            selectedYearLabel2.textContent = selectedArchiveYear;
+            yearTotalQtyEl.textContent = `${formatNumber(yearTotalQty)} barang`;
+            yearTotalIncentiveEl.textContent = formatRupiah(yearTotalIncentive);
+
+            archiveListEl.innerHTML = filteredArchives.map((item) => {
+                const isExpanded = expandedArchiveIds.has(item.id);
+                const entriesHtml = (item.records || []).map((rec) => `
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-b-0 text-xs">
+                        <div>
+                            <span class="font-semibold text-slate-700">${formatNumber(rec.qty)} barang</span>
+                            <span class="text-slate-400 ml-1.5">• ${formatIndonesianDate(rec.date)}</span>
+                        </div>
+                        <span class="font-bold text-slate-800">${formatRupiah(rec.incentive)}</span>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-[#f0f9f8] rounded-2xl border border-teal-200/70 shadow-2xs overflow-hidden">
+                        <div class="p-4 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="text-sm font-extrabold text-slate-900 block truncate">${escapeHtml(item.label)}</span>
+                                <span class="text-[11px] text-slate-600 mt-0.5 block">
+                                    ${formatNumber(item.totalQty)} barang • ${item.entryCount} catatan
+                                </span>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-base font-extrabold text-[#b84d75] block">${formatRupiah(item.totalIncentive)}</span>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-2.5 bg-teal-50/80 border-t border-teal-200/60 flex items-center justify-between">
+                            <button type="button" onclick="toggleArchiveDetail('${item.id}')"
+                                class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 transition">
+                                <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                                <span>${isExpanded ? 'Tutup Rincian' : 'Lihat Rincian'}</span>
+                            </button>
+                            <button type="button" onclick="askDeleteArchive('${item.id}')"
+                                class="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>Hapus</span>
+                            </button>
+                        </div>
+
+                        ${isExpanded ? `
+                            <div class="px-4 py-3 bg-[#f0f9f8] border-t border-teal-200/60">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Rincian Harian</div>
+                                ${entriesHtml || '<p class="text-xs text-slate-500">Tidak ada rincian.</p>'}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleArchiveDetail(id) {
+            if (expandedArchiveIds.has(id)) {
+                expandedArchiveIds.delete(id);
+            } else {
+                expandedArchiveIds.add(id);
+            }
+            renderArchiveView();
+            refreshIcons();
+        }
+
+        // ==========================================
+        // MODAL TUTUP INSENTIF BULAN INI
+        // ==========================================
+        function populateCloseYearOptions() {
+            const yearSelect = document.getElementById('close-year-select');
+            const monthSelect = document.getElementById('close-month-select');
+            const currentYear = new Date().getFullYear();
+            yearSelect.innerHTML = '';
+
+            for (let y = currentYear + 1; y >= currentYear - 5; y--) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                yearSelect.appendChild(opt);
+            }
+
+            monthSelect.addEventListener('change', () => saveDraftState());
+            yearSelect.addEventListener('change', () => saveDraftState());
+        }
+
+        function openCloseMonthModal() {
+            if (activeRecords.length === 0) return;
+
+            const totalQty = activeRecords.reduce((sum, r) => sum + (Number(r.qty) || 0), 0);
+            const totalIncentive = totalQty * RATE_PER_ITEM;
+
+            document.getElementById('close-modal-qty').textContent = `${formatNumber(totalQty)} barang`;
+            document.getElementById('close-modal-incentive').textContent = formatRupiah(totalIncentive);
+
+            // Deteksi bulan & tahun dari catatan terbaru atau tanggal saat ini
+            let targetDate = new Date();
+            if (activeRecords[0] && activeRecords[0].date) {
+                const [y, m] = activeRecords[0].date.split('-').map(Number);
+                if (y && m) {
+                    targetDate = new Date(y, m - 1, 1);
+                }
+            }
+
+            document.getElementById('close-month-select').value = String(targetDate.getMonth());
+            document.getElementById('close-year-select').value = String(targetDate.getFullYear());
+
+            const modal = document.getElementById('close-period-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMonthModal() {
+            const modal = document.getElementById('close-period-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmCloseAndReset() {
+            if (activeRecords.length === 0) {
+                closeMonthModal();
+                return;
+            }
+
+            const selectedMonthIndex = parseInt(document.getElementById('close-month-select').value, 10);
+            const selectedYear = parseInt(document.getElementById('close-year-select').value, 10);
+            const monthName = MONTH_NAMES_FULL[selectedMonthIndex] || 'Bulan';
+            const label = `${monthName} ${selectedYear}`;
+
+            const totalQty = activeRecords.reduce((sum, r) => sum + (Number(r.qty) || 0), 0);
+            const totalIncentive = totalQty * RATE_PER_ITEM;
+
+            const newMonthlyArchive = {
+                id: 'month_' + Date.now().toString(36),
+                label: label,
+                monthIndex: selectedMonthIndex,
+                year: selectedYear,
+                closedAt: new Date().toISOString(),
+                totalQty: totalQty,
+                totalIncentive: totalIncentive,
+                entryCount: activeRecords.length,
+                records: [...activeRecords]
+            };
+
+            monthlyArchives.unshift(newMonthlyArchive);
+            selectedArchiveYear = selectedYear;
+            activeRecords = [];
+
+            saveState();
+            saveDraftState();
+            closeMonthModal();
+            renderApp();
+            showToast(`Rekap "${label}" tersimpan! Hitungan kembali ke 0`);
+        }
+
+        // ==========================================
+        // HAPUS DATA (DENGAN MODAL KONFIRMASI)
+        // ==========================================
+        function askDeleteActive(id) {
+            document.getElementById('modal-title').textContent = 'Hapus Catatan Ini?';
+            document.getElementById('modal-desc').textContent = 'Catatan input ini akan dihapus dari Rekap Bulan Ini.';
+            pendingDeleteAction = () => {
+                activeRecords = activeRecords.filter((r) => r.id !== id);
+                saveState();
+                renderApp();
+                showToast('Catatan dihapus');
+            };
+            openDeleteModal();
+        }
+
+        function askDeleteArchive(id) {
+            document.getElementById('modal-title').textContent = 'Hapus Rekap Bulan Ini?';
+            document.getElementById('modal-desc').textContent = 'Arsip rekap bulanan ini akan dihapus permanen.';
+            pendingDeleteAction = () => {
+                monthlyArchives = monthlyArchives.filter((a) => a.id !== id);
+                expandedArchiveIds.delete(id);
+                saveState();
+                renderApp();
+                showToast('Rekap bulanan dihapus');
+            };
+            openDeleteModal();
+        }
+
+        function openDeleteModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteAction = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (typeof pendingDeleteAction === 'function') {
+                pendingDeleteAction();
+            }
+            closeDeleteModal();
+        });
+
+        // ==========================================
+        // UTILITAS & TOAST
+        // ==========================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toastEl = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toastEl.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>

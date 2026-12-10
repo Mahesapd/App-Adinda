@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#f0f9f8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Insentif Adinda">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="MULLHOUSE (6).jpg">
+    <link id="favicon-link" rel="icon" type="image/jpeg" href="MULLHOUSE (6).jpg">
     <title>Insentif Adinda — Rp 500 / Barang</title>
     
     <!-- Google Fonts: Inter -->
@@ -26,16 +30,32 @@
             }
         }
     </script>
+    <style>
+        /* Perbaikan simetri kotak pilih tanggal di iOS Safari & browser HP */
+        input[type="date"] {
+            -webkit-appearance: none;
+            appearance: none;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        input[type="date"]::-webkit-date-and-time-value {
+            text-align: left;
+            margin: 0;
+        }
+    </style>
 </head>
 <body class="bg-[#e3f2f0] text-slate-800 font-sans antialiased selection:bg-[#f3a3c0]/40 selection:text-slate-900 min-h-screen pb-10">
 
-    <!-- Header Sederhana dengan Tombol Garis 3 (Hamburger Menu) -->
+    <!-- Header Sederhana dengan Logo Foto & Tombol Garis 3 (Hamburger Menu) -->
     <header class="bg-[#f0f9f8] border-b border-teal-200/70 sticky top-0 z-30">
         <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
             <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
-                <div class="w-8 h-8 rounded-xl bg-[#f3a3c0] text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-xs">
-                    IA
-                </div>
+                <img id="app-header-logo" src="MULLHOUSE (6).jpg" alt="Logo Insentif Adinda"
+                    class="w-8 h-8 rounded-xl object-cover object-top ring-2 ring-[#f3a3c0] shadow-xs shrink-0">
                 <div>
                     <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none">Insentif Adinda</h1>
                     <span class="text-[11px] font-bold text-[#b84d75] mt-0.5 block">Rp 500 / barang</span>
@@ -146,7 +166,7 @@
                     </div>
 
                     <!-- Input Pilih Tanggal -->
-                    <div>
+                    <div class="w-full">
                         <div class="flex items-center justify-between mb-1.5">
                             <label for="input-date" class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#c75680]"></i>
@@ -156,8 +176,10 @@
                                 Hari ini
                             </span>
                         </div>
-                        <input type="date" id="input-date" required
-                            class="w-full px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-teal-50/70 border border-teal-200 rounded-xl focus:bg-[#f0f9f8] focus:outline-none focus:ring-2 focus:ring-[#f3a3c0]/50 focus:border-[#f3a3c0] transition">
+                        <div class="w-full overflow-hidden rounded-xl border border-teal-200 bg-teal-50/70 focus-within:bg-[#f0f9f8] focus-within:ring-2 focus-within:ring-[#f3a3c0]/50 focus-within:border-[#f3a3c0] transition">
+                            <input type="date" id="input-date" required
+                                class="w-full h-11 px-3.5 text-sm font-semibold text-slate-800 bg-transparent border-0 focus:outline-none">
+                        </div>
                     </div>
 
                     <!-- Input Jumlah Barang Terjual -->
@@ -444,6 +466,7 @@
 
         // Inisialisasi saat halaman dimuat
         document.addEventListener('DOMContentLoaded', () => {
+            initAppLogoAndHomeScreenIcon();
             setDefaultTodayDate();
             populateCloseYearOptions();
             loadState();
@@ -451,6 +474,90 @@
             renderApp();
             refreshIcons();
         });
+
+        // ==========================================
+        // LOGO FOTO APP & IKON HOME SCREEN IPHONE
+        // ==========================================
+        function initAppLogoAndHomeScreenIcon() {
+            const headerLogoImg = document.getElementById('app-header-logo');
+            const headerLogoFallback = document.getElementById('app-header-logo-fallback');
+            const appleTouchIcon = document.getElementById('apple-touch-icon-link');
+            const faviconLink = document.getElementById('favicon-link');
+
+            // Sumber foto profil (MULLHOUSE (6).jpg) dan fallback SVG jika offline tanpa cache
+            const photoCandidates = [
+                'MULLHOUSE (6).jpg',
+                'MULLHOUSE%20(6).jpg'
+            ];
+
+            // Buat ikon portrait bergaya manis dengan bingkai #f3a3c0 sebagai fallback & canvas generator Home Screen
+            const fallbackSvg = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f3a3c0"/>
+                            <stop offset="100%" stop-color="#007499"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="180" height="180" rx="38" fill="url(#bg)"/>
+                    <circle cx="90" cy="70" r="32" fill="#f0f9f8"/>
+                    <path d="M40 155c6-28 26-42 50-42s44 14 50 42" fill="#f0f9f8"/>
+                </svg>
+            `);
+
+            const applyImageToApp = (srcUrl) => {
+                if (!srcUrl) return;
+
+                if (headerLogoImg) {
+                    headerLogoImg.src = srcUrl;
+                    headerLogoImg.classList.remove('hidden');
+                }
+                if (headerLogoFallback) headerLogoFallback.classList.add('hidden');
+
+                // Render ulang ke Canvas 180x180 PNG agar Safari iPhone selalu membaca ikon Home Screen
+                try {
+                    const imgObj = new Image();
+                    imgObj.crossOrigin = 'anonymous';
+                    imgObj.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 180;
+                        canvas.height = 180;
+                        const ctx = canvas.getContext('2d');
+                        const size = Math.min(imgObj.width, imgObj.height);
+                        const sx = (imgObj.width - size) / 2;
+                        const sy = 0; // Fokus ke bagian atas/wajah foto
+                        ctx.drawImage(imgObj, sx, sy, size, size, 0, 0, 180, 180);
+                        const pngData = canvas.toDataURL('image/png');
+                        if (appleTouchIcon) appleTouchIcon.href = pngData;
+                        if (faviconLink) faviconLink.href = pngData;
+                    };
+                    imgObj.onerror = () => {
+                        if (appleTouchIcon) appleTouchIcon.href = srcUrl;
+                        if (faviconLink) faviconLink.href = srcUrl;
+                    };
+                    imgObj.src = srcUrl;
+                } catch (err) {
+                    if (appleTouchIcon) appleTouchIcon.href = srcUrl;
+                    if (faviconLink) faviconLink.href = srcUrl;
+                }
+            };
+
+            // Coba muat file foto yang diunggah; jika belum ada di folder lokal, gunakan fallback
+            let index = 0;
+            const tryNextPhoto = () => {
+                if (index >= photoCandidates.length) {
+                    applyImageToApp(fallbackSvg);
+                    return;
+                }
+                const probe = new Image();
+                const candidate = photoCandidates[index++];
+                probe.onload = () => applyImageToApp(candidate);
+                probe.onerror = tryNextPhoto;
+                probe.src = candidate;
+            };
+
+            tryNextPhoto();
+        }
 
         // Render ulang ikon Lucide dengan aman
         function refreshIcons() {
